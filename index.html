@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI漫剧创作师 × 电商设计师 | 个人作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --bg-deep: #020202;
+            --accent-orange: linear-gradient(135deg, #ff8a00, #ff4d00);
+            --accent-blue: linear-gradient(135deg, #00f2ff, #0066ff);
+            --accent-green: linear-gradient(135deg, #42ffbb, #00ad7c);
+            --accent-purple: linear-gradient(135deg, #9d50bb, #6e48aa);
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #ececec;
+            font-family: 'Inter', 'PingFang SC', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 动态氛围光影 - 参考图1背景 */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .glow-1 { top: -10%; right: -5%; background: rgba(255, 138, 0, 0.2); }
+        .glow-2 { bottom: 10%; left: -5%; background: rgba(112, 0, 255, 0.15); }
+        .glow-3 { top: 40%; left: 30%; background: rgba(0, 242, 255, 0.1); }
+
+        /* 卡片风格 - 参考图1评审标准 */
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-8px);
+        }
+
+        /* 渐变标题 */
+        .text-gradient-orange { background: var(--accent-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .text-gradient-blue { background: var(--accent-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 3D 风格按钮 - 参考图1“模板下载”按钮 */
+        .btn-action {
+            background: var(--accent-orange);
+            color: white;
+            font-weight: 800;
+            padding: 14px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(255, 77, 0, 0.3);
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn-action:hover {
+            box-shadow: 0 8px 25px rgba(255, 77, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* 参考图1中的分类标签 */
+        .tag-pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* 进度条装饰 - 参考图1赛事进程 */
+        .progress-line {
+            height: 2px;
+            background: linear-gradient(90deg, #ff8a00, #00f2ff, #7000ff);
+            width: 100%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+        }
+
+        .sub-title {
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            font-size: 14px;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .hero-text { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- 导航 -->
+    <nav class="fixed top-0 w-full z-50 py-6 px-10 flex justify-between items-center backdrop-blur-md border-b border-white/5">
+        <div class="font-black text-2xl tracking-tighter">AI×DESIGNER</div>
+        <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+            <a href="#home" class="hover:text-white transition">首页</a>
+            <a href="#about" class="hover:text-white transition">关于</a>
+            <a href="#portfolio" class="hover:text-white transition">作品</a>
+            <a href="#services" class="hover:text-white transition">服务</a>
+            <a href="#process" class="hover:text-white transition">流程</a>
+        </div>
+        <a href="#contact" class="text-xs font-bold border border-white/20 px-5 py-2 rounded-full hover:bg-white hover:text-black transition">立即咨询</a>
+    </nav>
+
+    <!-- 一、首页 Hero Banner -->
+    <section id="home" class="min-h-screen pt-32 px-6 flex flex-col items-center justify-center text-center">
+        <div class="animate__animated animate__fadeInUp">
+            <div class="sub-title">AI MANJU × E-COMMERCE DESIGN</div>
+            <h1 class="hero-text text-5xl md:text-8xl font-black mb-8 leading-tight">
+                用 AI 漫剧叙事力<br>
+                <span class="text-gradient-orange">打造会带货的视觉作品</span>
+            </h1>
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <span class="tag-pill border-orange-500/30 text-orange-200">AI 漫剧全链路创作师</span>
+                <span class="tag-pill border-blue-500/30 text-blue-200">高转化电商设计师</span>
+            </div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-12 text-lg">
+                懂故事、懂转化，用跨领域能力解决你的内容与视觉需求
+            </p>
+            <div class="flex gap-6 justify-center">
+                <a href="#portfolio" class="btn-action">浏览作品库</a>
+            </div>
+        </div>
+
+        <!-- 核心案例数据 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-24 w-full max-w-6xl">
+            <div class="glass-card p-8">
+                <div class="text-4xl font-black text-gradient-orange mb-1">50+</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-widest">累计交付漫剧项目</div>
+            </div>
+            <div class="glass-card p-8">
+                <div class="text-4xl font-black text-gradient-blue mb-1">20+</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-widest">服务电商品牌</div>
+            </div>
+            <div class="glass-card p-8">
+                <div class="text-4xl font-black text-green-400 mb-1">15%</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-widest">平均转化提升</div>
+            </div>
+            <div class="glass-card p-8">
+                <div class="text-4xl font-black text-purple-400 mb-1">3YR</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-widest">深耕设计行业</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 二、关于我 -->
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="glass-card p-2 aspect-[4/5] overflow-hidden relative group">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-purple-500/20 opacity-40"></div>
+                <div class="w-full h-full bg-zinc-900 rounded-[20px] flex items-center justify-center text-gray-600 italic">
+                    [Image: 个人职业形象照]
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-6">双领域融合背景</h2>
+                <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                    前电商视觉设计师，转型 AI 漫剧全链路创作者。我将电商的「精准转化」逻辑注入漫剧的「情感叙事」，让每一帧画面、每一段剧情都兼具观赏性与商业价值。
+                </p>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="p-6 glass-card border-l-4 border-l-orange-500">
+                        <h4 class="font-bold mb-2">创作理念</h4>
+                        <p class="text-sm text-gray-500 italic">“用故事感赋能视觉，让设计不再是单薄的陈列，而是流动的叙事。”</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-pill">即梦</span><span class="tag-pill">可灵</span><span class="tag-pill">PS</span>
+                        <span class="tag-pill">C4D</span><span class="tag-pill">剪映</span><span class="tag-pill">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三、作品集 -->
+    <section id="portfolio" class="py-32 px-6 bg-zinc-950/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <h2 class="section-title text-gradient-blue">PORTFOLIO</h2>
+                <div class="progress-line mb-10"></div>
+            </div>
+
+            <!-- AI 漫剧 -->
+            <div class="mb-24">
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-4">
+                    <span class="w-8 h-1 bg-orange-500"></span> AI 漫剧创作作品
+                </h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 漫剧作品卡片 -->
+                    <div class="glass-card group overflow-hidden">
+                        <div class="aspect-video bg-zinc-900 flex items-center justify-center text-gray-700">[Image: 漫剧封面]</div>
+                        <div class="p-6">
+                            <span class="text-orange-500 text-[10px] font-bold tracking-widest">玄幻 / 剧情</span>
+                            <h4 class="text-lg font-bold mt-2">《云巅遗梦》全链路漫剧制作</h4>
+                            <p class="text-xs text-gray-500 mt-2">包含人设设计、分镜与配音。播放量 10W+</p>
+                        </div>
+                    </div>
+                    <div class="glass-card group overflow-hidden border-orange-500/30">
+                        <div class="aspect-video bg-zinc-900 flex items-center justify-center text-gray-700">[Image: 电商漫剧封面]</div>
+                        <div class="p-6">
+                            <span class="text-blue-400 text-[10px] font-bold tracking-widest">跨界 / 带货</span>
+                            <h4 class="text-lg font-bold mt-2">某品牌 IP 衍生剧情漫剧</h4>
+                            <p class="text-xs text-gray-500 mt-2">将产品无缝嵌入AI漫剧场景，提升品牌调性。</p>
+                        </div>
+                    </div>
+                    <div class="glass-card group overflow-hidden">
+                        <div class="aspect-video bg-zinc-900 flex items-center justify-center text-gray-700">[Image: 人设集封面]</div>
+                        <div class="p-6">
+                            <span class="text-purple-400 text-[10px] font-bold tracking-widest">人设 / 场景</span>
+                            <h4 class="text-lg font-bold mt-2">原创角色 IP 资产包展示</h4>
+                            <p class="text-xs text-gray-500 mt-2">针对电商品牌定制的专属 3D 虚拟形象。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 电商设计 -->
+            <div>
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-4">
+                    <span class="w-8 h-1 bg-blue-500"></span> 电商设计作品
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card aspect-[3/4] p-4 flex flex-col justify-end text-center group">
+                        <div class="mb-auto flex items-center justify-center text-gray-700 italic h-48">[Image: 详情页作品]</div>
+                        <h5 class="font-bold text-sm">高转化美妆详情页</h5>
+                        <p class="text-[10px] text-gray-500 mt-1 italic">转化率提升 22%</p>
+                    </div>
+                    <div class="glass-card aspect-[3/4] p-4 flex flex-col justify-end text-center group">
+                        <div class="mb-auto flex items-center justify-center text-gray-700 italic h-48">[Image: 主图作品]</div>
+                        <h5 class="font-bold text-sm">爆款 3C 数码主图</h5>
+                        <p class="text-[10px] text-gray-500 mt-1 italic">点击率远超行业平均</p>
+                    </div>
+                    <div class="glass-card aspect-[3/4] p-4 flex flex-col justify-end text-center group">
+                        <div class="mb-auto flex items-center justify-center text-gray-700 italic h-48">[Image: 包装设计]</div>
+                        <h5 class="font-bold text-sm">品牌礼盒包装设计</h5>
+                        <p class="text-[10px] text-gray-500 mt-1 italic">视觉全案升级</p>
+                    </div>
+                    <div class="glass-card aspect-[3/4] p-4 flex flex-col justify-end text-center group">
+                        <div class="mb-auto flex items-center justify-center text-gray-700 italic h-48">[Image: 短视频]</div>
+                        <h5 class="font-bold text-sm">电商剧情带货短视频</h5>
+                        <p class="text-[10px] text-gray-500 mt-1 italic">AI漫剧技术融合</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四、服务 & 流程 (参考图1中评审标准卡片) -->
+    <section id="services" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="section-title">SERVICE BEYOND</h2>
+            <p class="text-gray-500">清晰交付 · 专业闭环 · 放心合作</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 border-t-4 border-t-orange-500">
+                <div class="text-orange-500 mb-6">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a2 2 0 002-2V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">AI 漫剧定制</h4>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed">包含人设设计、分镜脚本、视频生成及配音配乐的全链路服务。</p>
+                <div class="bg-white/5 p-4 rounded-xl mb-8">
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">报价参考</div>
+                    <div class="text-xl font-black text-orange-500">¥ XXXX <span class="text-sm font-normal text-gray-400">起/分钟</span></div>
+                </div>
+                <ul class="text-xs text-gray-500 space-y-4">
+                    <li class="flex items-center gap-2">✓ 7-15 个工作日交付</li>
+                    <li class="flex items-center gap-2">✓ 支持 3 次免费微调</li>
+                </ul>
+            </div>
+
+            <div class="glass-card p-10 border-t-4 border-t-blue-500">
+                <div class="text-blue-500 mb-6">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">电商视觉设计</h4>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed">详情页、主图全案，侧重于卖点拆解与视觉转化的深度结合。</p>
+                <div class="bg-white/5 p-4 rounded-xl mb-8">
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">报价参考</div>
+                    <div class="text-xl font-black text-blue-500">¥ XXXX <span class="text-sm font-normal text-gray-400">起/套</span></div>
+                </div>
+                <ul class="text-xs text-gray-500 space-y-4">
+                    <li class="flex items-center gap-2">✓ 3-5 个工作日交付</li>
+                    <li class="flex items-center gap-2">✓ 专业竞品视觉分析</li>
+                </ul>
+            </div>
+
+            <div class="glass-card p-10 border-t-4 border-t-purple-500">
+                <div class="text-purple-500 mb-6">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">电商漫剧全案</h4>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed">差异化卖点带货，用漫剧形式重塑电商品牌故事内容。</p>
+                <div class="bg-white/5 p-4 rounded-xl mb-8">
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">报价参考</div>
+                    <div class="text-xl font-black text-purple-500">定制方案咨询</div>
+                </div>
+                <ul class="text-xs text-gray-500 space-y-4">
+                    <li class="flex items-center gap-2">✓ 提供变现路径建议</li>
+                    <li class="flex items-center gap-2">✓ 多平台适配优化</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 五、创作流程 -->
+    <section id="process" class="py-32 px-6 bg-zinc-950">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-center text-3xl font-black mb-20 tracking-tighter italic uppercase">Professional Workflow / 专业流程</h2>
+            
+            <div class="space-y-4">
+                <div class="glass-card p-8 flex items-center gap-10">
+                    <div class="text-3xl font-black text-gray-800">01</div>
+                    <div class="flex-1">
+                        <h5 class="font-bold">需求沟通与策略</h5>
+                        <p class="text-xs text-gray-600 mt-1">品牌需求拆解，确定创作方向与视觉基调。</p>
+                    </div>
+                </div>
+                <div class="glass-card p-8 flex items-center gap-10 border-l-4 border-l-blue-500">
+                    <div class="text-3xl font-black text-gray-800">02</div>
+                    <div class="flex-1">
+                        <h5 class="font-bold">创意策划与脚本</h5>
+                        <p class="text-xs text-gray-600 mt-1">制定带货剧情或视觉构图，产出初稿方案。</p>
+                    </div>
+                </div>
+                <div class="glass-card p-8 flex items-center gap-10">
+                    <div class="text-3xl font-black text-gray-800">03</div>
+                    <div class="flex-1">
+                        <h5 class="font-bold">AI资产与视觉制作</h5>
+                        <p class="text-xs text-gray-600 mt-1">全流程生成人设、场景及设计细节。</p>
+                    </div>
+                </div>
+                <div class="glass-card p-8 flex items-center gap-10 border-l-4 border-l-orange-500">
+                    <div class="text-3xl font-black text-gray-800">04</div>
+                    <div class="flex-1">
+                        <h5 class="font-bold">后期包装与交付</h5>
+                        <p class="text-xs text-gray-600 mt-1">配音、剪辑或最终排版，成品适配各平台规格。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 八、联系方式 -->
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto glass-card p-16 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-80 h-80 bg-orange-500/10 blur-[100px]"></div>
+            <div class="grid md:grid-cols-2 gap-20 relative z-10">
+                <div>
+                    <div class="sub-title">Contact me</div>
+                    <h2 class="text-5xl font-black mb-8 italic">LETS WORK<br><span class="text-gradient-orange">TOGETHER</span></h2>
+                    <p class="text-gray-500 mb-12">开启你的跨界视觉新篇章，降低决策成本，提升内容价值。</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 glass-card flex items-center justify-center font-bold">WE</div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest">微信咨询</p>
+                                <p class="font-bold">Creator_AI_Design</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 glass-card flex items-center justify-center font-bold">DY</div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest">抖音/小红书</p>
+                                <p class="font-bold">@AI漫剧主理人</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="glass-card p-10 bg-white/5">
+                        <h4 class="font-bold mb-6">在线咨询表单</h4>
+                        <form class="space-y-6">
+                            <input type="text" placeholder="您的姓名/昵称" class="w-full bg-transparent border-b border-white/10 py-3 text-sm focus:outline-none focus:border-orange-500 transition">
+                            <select class="w-full bg-transparent border-b border-white/10 py-3 text-sm focus:outline-none focus:border-orange-500 transition text-gray-400">
+                                <option>选择项目类型</option>
+                                <option>AI漫剧定制</option>
+                                <option>电商视觉全案</option>
+                                <option>跨界咨询合作</option>
+                            </select>
+                            <textarea placeholder="简短描述您的需求与预算" class="w-full bg-transparent border-b border-white/10 py-3 text-sm h-32 focus:outline-none focus:border-orange-500 transition"></textarea>
+                            <button type="submit" class="btn-action w-full mt-6">提交预约表单</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[10px] text-gray-600 tracking-[0.5em] uppercase">AI Manju × E-Commerce Portfolio 2024</p>
+    </footer>
+
+    <!-- 固定悬浮按钮 -->
+    <div class="fixed bottom-10 right-10 z-[100] md:bottom-20 md:right-20">
+        <a href="#contact" class="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition duration-300">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"></path></svg>
+        </a>
+    </div>
+
+</body>
+</html>
